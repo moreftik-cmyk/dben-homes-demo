@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4f0ed" />
+    <meta name="theme-color" content="#f7f4ee" />
     <meta
       name="description"
       content="Dבן Homes — דביר פרח אדלשטיין, קבלן רשום 41911 — ניהול חכם לפרויקטי שיפוץ ובנייה"
@@ -17,28 +17,30 @@
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap");
       :root {
-        --bg: #f4f0ed;
-        --ink: #172018;
-        --mute: #6c756d;
-        --card: rgba(255, 255, 255, 0.78);
-        --line: rgba(32, 48, 34, 0.11);
-        --sand: #c5a48e;
-        --leaf: #60765b;
-        --sage: #8da487;
-        --mint: #bfd4c0;
-        --olive: #3f5942;
-        --amber: #c98d35;
-        --rose: #bd5d52;
-        --green: #3c8b63;
-        --shadow: 0 14px 38px rgba(42, 55, 43, 0.08);
-        --grad: linear-gradient(120deg, #354d3a, #6f8b67 54%, #b8a184);
-        --agent: linear-gradient(160deg, #0e1711, #16271a 55%, #233326);
+        --bg: #f7f4ee;
+        --ink: #17384c;
+        --mute: #6f7f88;
+        --card: rgba(255, 255, 255, 0.84);
+        --line: rgba(35, 91, 121, 0.12);
+        --soft: rgba(216, 232, 239, 0.48);
+        --sand: #d7c8b8;
+        --leaf: #367b9d;
+        --sage: #82aabd;
+        --mint: #d9eaf0;
+        --olive: #245d7a;
+        --amber: #bd8a45;
+        --rose: #b8615f;
+        --green: #3b8a75;
+        --shadow: 0 14px 38px rgba(30, 71, 94, 0.08);
+        --grad: linear-gradient(120deg, #245d7a, #4f91b2 58%, #8db9ca);
+        --agent: linear-gradient(160deg, #102d3d, #173f55 55%, #20536d);
       }
       body.dark {
-        --bg: #0c130e;
-        --ink: #edf4ee;
-        --mute: #9aaa9c;
-        --card: rgba(26, 38, 28, 0.78);
+        --bg: #0d202b;
+        --ink: #eef6f8;
+        --mute: #a6b8c0;
+        --card: rgba(20, 48, 64, 0.82);
+        --soft: rgba(78, 137, 166, 0.15);
         --line: rgba(255, 255, 255, 0.09);
         --shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
       }
@@ -58,12 +60,12 @@
         transition: 0.25s;
         background-image: radial-gradient(
             circle at 85% 8%,
-            rgba(191, 212, 192, 0.5),
+            rgba(206, 229, 238, 0.62),
             transparent 25%
           ),
           radial-gradient(
             circle at 8% 35%,
-            rgba(197, 164, 142, 0.22),
+            rgba(215, 200, 184, 0.3),
             transparent 27%
           );
       }
@@ -87,12 +89,12 @@
         align-items: center;
         gap: 16px;
         padding: 12px 22px;
-        background: rgba(244, 240, 237, 0.82);
+        background: rgba(247, 244, 238, 0.86);
         backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--line);
       }
       body.dark .topbar {
-        background: rgba(12, 19, 14, 0.84);
+        background: rgba(13, 32, 43, 0.88);
       }
       .brand {
         display: flex;
@@ -143,7 +145,7 @@
       .navbtn.active {
         background: var(--ink);
         color: var(--bg);
-        box-shadow: 0 6px 18px rgba(20, 33, 22, 0.15);
+        box-shadow: 0 6px 18px rgba(27, 73, 98, 0.16);
       }
       .top-actions {
         margin-right: auto;
@@ -165,7 +167,7 @@
         background: var(--grad);
         color: white;
         border: 0;
-        box-shadow: 0 10px 24px rgba(63, 89, 66, 0.2);
+        box-shadow: 0 10px 24px rgba(36, 93, 122, 0.22);
       }
       .iconbtn {
         width: 40px;
@@ -250,7 +252,7 @@
         color: #fff;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 10px 24px rgba(34, 55, 37, 0.1);
+        box-shadow: 0 10px 24px rgba(31, 78, 103, 0.12);
       }
       .metric:after {
         content: "↗";
@@ -282,16 +284,16 @@
         margin-top: 8px;
       }
       .m1 {
-        background: linear-gradient(135deg, #324c39, #6f8d69);
+        background: linear-gradient(135deg, #245d7a, #5594b2);
       }
       .m2 {
-        background: linear-gradient(135deg, #6f594a, #c5a48e);
+        background: linear-gradient(135deg, #6d8fa1, #afc8d3);
       }
       .m3 {
-        background: linear-gradient(135deg, #776025, #c9963e);
+        background: linear-gradient(135deg, #9b7c54, #d0ad78);
       }
       .m4 {
-        background: linear-gradient(135deg, #315f50, #5b9d7e);
+        background: linear-gradient(135deg, #2d6d89, #75abc0);
       }
       .grid2 {
         display: grid;
@@ -321,13 +323,13 @@
         gap: 5px;
         padding: 4px 9px;
         border-radius: 999px;
-        background: rgba(96, 118, 91, 0.11);
+        background: rgba(54, 123, 157, 0.11);
         color: var(--olive);
         font-size: 11px;
         font-weight: 700;
       }
       body.dark .badge {
-        color: #cae0ca;
+        color: #d4e9f1;
       }
       .badge.warn {
         background: rgba(201, 141, 53, 0.14);
@@ -357,7 +359,7 @@
         transition: 0.2s;
       }
       .project-row:hover {
-        border-color: rgba(96, 118, 91, 0.35);
+        border-color: rgba(54, 123, 157, 0.35);
         transform: translateY(-1px);
       }
       .project-name {
@@ -370,7 +372,7 @@
       .archive-card-head, .archive-card-foot, .archive-detail-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
       .archive-card h3 { margin:0 0 4px; }
       .archive-numbers { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0; }
-      .archive-number { padding:9px; border-radius:12px; background:rgba(96,118,91,.08); }
+      .archive-number { padding:9px; border-radius:12px; background:rgba(54,123,157,.08); }
       .archive-number span, .archive-number strong { display:block; }
       .archive-number span { font-size:10px; color:var(--mute); }
       .archive-number strong { margin-top:3px; font-size:14px; }
@@ -422,7 +424,7 @@
       .archive-number {
         padding: 9px;
         border-radius: 12px;
-        background: rgba(96, 118, 91, 0.08);
+        background: rgba(54, 123, 157, 0.08);
       }
       .archive-number span,
       .archive-number strong { display: block; }
@@ -442,7 +444,7 @@
       .close-step strong { display: block; margin-bottom: 4px; }
       .progress {
         height: 7px;
-        background: rgba(96, 118, 91, 0.11);
+        background: rgba(54, 123, 157, 0.11);
         border-radius: 999px;
         overflow: hidden;
         margin-top: 6px;
@@ -459,7 +461,7 @@
       }
       .row-action {
         border: 0;
-        background: rgba(96, 118, 91, 0.1);
+        background: rgba(54, 123, 157, 0.1);
         width: 34px;
         height: 34px;
         border-radius: 50%;
@@ -524,17 +526,17 @@
         padding: 1px;
         background: linear-gradient(
           120deg,
-          rgba(143, 169, 136, 0.7),
-          rgba(197, 164, 142, 0.45),
-          rgba(73, 107, 77, 0.75)
+          rgba(127, 174, 196, 0.72),
+          rgba(215, 200, 184, 0.48),
+          rgba(45, 111, 143, 0.78)
         );
-        box-shadow: 0 24px 60px rgba(17, 34, 21, 0.2);
+        box-shadow: 0 24px 60px rgba(21, 62, 83, 0.2);
       }
       .agent-inner {
         height: 100%;
         border-radius: 24px;
         background: var(--agent);
-        color: #eef5ef;
+        color: #eef7fa;
         padding: 18px;
         display: flex;
         flex-direction: column;
@@ -548,7 +550,7 @@
         border-radius: 50%;
         background: radial-gradient(
           circle,
-          rgba(151, 194, 143, 0.34),
+          rgba(134, 194, 218, 0.34),
           transparent 68%
         );
         top: -70px;
@@ -567,11 +569,11 @@
         border-radius: 50%;
         background: radial-gradient(
           circle at 35% 30%,
-          #dcebd6,
-          #75956e 38%,
-          #263b2b 70%
+          #e4f2f6,
+          #79aec4 38%,
+          #194c66 70%
         );
-        box-shadow: 0 0 28px rgba(139, 183, 132, 0.55);
+        box-shadow: 0 0 28px rgba(108, 174, 201, 0.52);
       }
       .agent-head h2 {
         font-size: 17px;
@@ -580,15 +582,15 @@
       .agent-head p {
         font-size: 11px;
         margin: 2px 0 0;
-        color: #a9b7ac;
+        color: #b6cbd4;
       }
       .agent-status {
         margin-right: auto;
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #80c997;
-        box-shadow: 0 0 12px #80c997;
+        background: #80c7d9;
+        box-shadow: 0 0 12px #80c7d9;
       }
       .suggestions {
         display: flex;
@@ -599,7 +601,7 @@
       .suggestion {
         border: 1px solid rgba(255, 255, 255, 0.12);
         background: rgba(255, 255, 255, 0.07);
-        color: #dfe9e0;
+        color: #e2eff3;
         border-radius: 999px;
         padding: 6px 9px;
         font-size: 11px;
@@ -625,7 +627,7 @@
         align-self: flex-start;
       }
       .bubble.user {
-        background: linear-gradient(120deg, #678161, #9a836f);
+        background: linear-gradient(120deg, #367b9d, #6ea7bd);
         align-self: flex-end;
         color: white;
       }
@@ -645,14 +647,14 @@
         outline: 0;
       }
       .chat-form input::placeholder {
-        color: #95a59a;
+        color: #a7bdc6;
       }
       .chat-form button {
         width: 40px;
         border: 0;
         border-radius: 12px;
-        background: #d7e4d6;
-        color: #203123;
+        background: #dcecf2;
+        color: #1d4e66;
         font-weight: 900;
       }
       .project-hero {
@@ -660,7 +662,7 @@
         background: linear-gradient(
           120deg,
           rgba(255, 255, 255, 0.88),
-          rgba(224, 233, 221, 0.72)
+          rgba(220, 235, 241, 0.72)
         );
         border: 1px solid var(--line);
         border-radius: 22px;
@@ -670,8 +672,8 @@
       body.dark .project-hero {
         background: linear-gradient(
           120deg,
-          rgba(31, 48, 34, 0.88),
-          rgba(52, 64, 49, 0.72)
+          rgba(18, 49, 65, 0.9),
+          rgba(33, 75, 96, 0.74)
         );
       }
       .breadcrumbs {
@@ -771,7 +773,7 @@
         border-radius: 50%;
         background: var(--leaf);
         margin-top: 5px;
-        box-shadow: 0 0 0 5px rgba(96, 118, 91, 0.12);
+        box-shadow: 0 0 0 5px rgba(54, 123, 157, 0.12);
         z-index: 1;
       }
       .event h3 {
@@ -807,7 +809,7 @@
         font-weight: 600;
       }
       tbody tr:hover {
-        background: rgba(96, 118, 91, 0.05);
+        background: rgba(54, 123, 157, 0.05);
       }
       tfoot td {
         font-weight: 800;
@@ -917,7 +919,7 @@
         place-items: center;
         background: conic-gradient(
           var(--leaf) var(--pct),
-          rgba(96, 118, 91, 0.12) 0
+          rgba(54, 123, 157, 0.12) 0
         );
         margin: 15px auto 0;
       }
@@ -943,7 +945,7 @@
       .flow-node {
         padding: 10px;
         border-radius: 13px;
-        background: rgba(96, 118, 91, 0.1);
+        background: rgba(54, 123, 157, 0.1);
         font-size: 11px;
         font-weight: 700;
         text-align: center;
@@ -1060,7 +1062,7 @@
       }
       .close {
         border: 0;
-        background: rgba(96, 118, 91, 0.1);
+        background: rgba(54, 123, 157, 0.1);
         width: 34px;
         height: 34px;
         border-radius: 50%;
@@ -1091,12 +1093,12 @@
         resize: vertical;
       }
       .recordbox {
-        border: 1px dashed rgba(96, 118, 91, 0.4);
+        border: 1px dashed rgba(54, 123, 157, 0.4);
         border-radius: 18px;
         padding: 20px;
         text-align: center;
         margin-top: 14px;
-        background: rgba(96, 118, 91, 0.05);
+        background: rgba(54, 123, 157, 0.05);
       }
       .record {
         width: 68px;
@@ -1106,7 +1108,7 @@
         background: var(--grad);
         color: white;
         font-size: 26px;
-        box-shadow: 0 0 0 9px rgba(96, 118, 91, 0.1);
+        box-shadow: 0 0 0 9px rgba(54, 123, 157, 0.1);
       }
       .record.recording {
         animation: pulse 1s infinite;
@@ -1119,11 +1121,11 @@
         margin-top: 16px;
       }
       .dropzone {
-        border: 1px dashed rgba(96, 118, 91, 0.4);
+        border: 1px dashed rgba(54, 123, 157, 0.4);
         border-radius: 16px;
         padding: 20px;
         text-align: center;
-        background: rgba(96, 118, 91, 0.05);
+        background: rgba(54, 123, 157, 0.05);
         margin-top: 12px;
       }
       .toast {
