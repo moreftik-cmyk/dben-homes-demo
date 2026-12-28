@@ -1261,155 +1261,145 @@
         const seedProjects = [
           {
             id: "p3",
-            name: "שיפוץ והרחבה · משפחת לוי",
-            location: "רמת השרון",
-            stage: "גמרים",
-            progress: 78,
-            contract: 1280000,
-            originalContract: 1220000,
-            cost: 782400,
-            paid: 760000,
-            labor: 218000,
+            name: "ממ״ד ויחידת הורים · ניצנים",
+            location: "קיבוץ ניצנים",
+            stage: "התארגנות",
+            progress: 8,
+            contract: 330000,
+            originalContract: 330000,
+            contractLabel: "סכום הצעה לפני מע״מ",
+            contractSource: "הצעת מחיר לדוגמה · טרם הוגדרה כחוזה חתום",
+            scopeSummary:
+              "בניית ממ״ד מלא מעבודות ביסוס ובטון ועד גמרים, ובניית יחידת הורים הכוללת הריסה, גבס, אינסטלציה, איטום, ריצוף והתקנת כלים סניטריים.",
+            cost: 18400,
+            paid: 0,
+            labor: 6800,
             status: "attention",
-            lastUpdate: "היום",
-            crewDays: 104,
-            updates: 18,
-            tags: ["שיפוץ מלא", "הרחבה 42 מ״ר", "בית מאוכלס"],
+            lastUpdate: "הצעת המחיר נקלטה",
+            crewDays: 8,
+            updates: 4,
+            tags: ["ממ״ד חדש", "יחידת הורים", "330,000 ₪ לפני מע״מ"],
             alerts: [
               {
                 id: "a31",
                 severity: "high",
-                title: "שינוי קונסטרוקציה טרם אושר",
-                detail: "המהנדס דרש חיזוק קורה; אומדן קבלן הברזל 18,500 ₪.",
-                target: "execution",
+                title: "תנאי תשלום לא פורטו בהצעה",
+                detail: "נדרש לקבוע מקדמה, אבני גבייה ותזכורות לפני חתימה.",
+                target: "costs",
               },
               {
                 id: "a32",
                 severity: "medium",
-                title: "חשבונית קבלן מיזוג חסרה",
-                detail: "הותקן שלב א׳, אך עלות 27,000 ₪ עדיין ללא מסמך.",
-                target: "costs",
+                title: "מכון התקנים באחריות הלקוח",
+                detail: "היציקות כפופות לאישור מהנדס ולבדיקות מכון; ההסכם עם המכון אינו כלול.",
+                target: "execution",
               },
               {
                 id: "a33",
                 severity: "high",
-                title: "אבן תשלום מוכנה לגבייה",
-                detail: "הפרויקט עבר 75% ביצוע; ניתן להוציא דרישת תשלום.",
-                target: "costs",
+                title: "חומרי גמר מסוימים אינם כלולים",
+                detail: "ריצוף וכלים סניטריים ליחידת ההורים אינם כלולים; חומר שחור וצנרת כן כלולים.",
+                target: "materials",
               },
             ],
             worklog: [
               {
                 date: "היום",
-                title: "סגירת גבס בקומה א׳ ובדיקת לחץ מים",
-                crew: "אבי, מוחמד · אינסטלטור",
-                source: "Telegram · קול",
+                title: "הצעת המחיר נקלטה וחולקה לחבילות עבודה",
+                crew: "מערכת · חילוץ מסמך",
+                source: "PDF",
                 cost: 0,
               },
               {
-                date: "27/12",
-                title: "התקנת ריצוף בחדרי רחצה",
-                crew: "צוות ריצוף · 3 עובדים",
+                date: "אתמול",
+                title: "גידור מזרחי ובדיקת דרישות ביטוח",
+                crew: "אבי, מוחמד · 2 עובדים",
                 source: "Telegram · קול",
-                cost: 12600,
+                cost: 4200,
+              },
+              {
+                date: "26/12",
+                title: "סימון שטח הממ״ד ותוואי שוחת הביוב",
+                crew: "מנהל עבודה + מודד",
+                source: "יומן אתר · מוק־דאטה",
+                cost: 3500,
               },
               {
                 date: "24/12",
-                title: "הכנת נישות מיזוג והנמכות תקרה",
-                crew: "קבלן גבס + 2 עובדים",
-                source: "יומן אתר",
-                cost: 0,
-              },
-              {
-                date: "21/12",
-                title: "שינוי פתחים לפי תכנית אדריכלית מעודכנת",
-                crew: "צוות שלד · 4 עובדים",
-                source: "מסמך + עדכון",
-                cost: 18500,
+                title: "הזמנת גדר איסכורית וחומרי התארגנות",
+                crew: "רכש",
+                source: "הזמנה · מוק־דאטה",
+                cost: 3900,
               },
             ],
             costs: [
               {
                 name: "עובדים ויומיות",
                 category: "עבודה",
-                amount: 218000,
+                amount: 6800,
                 status: "בפועל",
                 date: "היום",
               },
               {
-                name: "קבלני משנה",
-                category: "קבלני משנה",
-                amount: 241000,
-                status: "בפועל",
-                date: "27/12",
+                name: "סימון ומדידה",
+                category: "התארגנות",
+                amount: 3500,
+                status: "מוק־דאטה",
+                date: "26/12",
               },
               {
-                name: "ריצוף, חיפויים וכלים סניטריים",
-                category: "גמרים",
-                amount: 126400,
-                status: "בפועל",
-                date: "27/12",
+                name: "גידור וביטוח אתר",
+                category: "בטיחות",
+                amount: 4200,
+                status: "מוק־דאטה",
+                date: "אתמול",
               },
               {
-                name: "ברזל, בטון וחומרי שלד",
-                category: "שלד",
-                amount: 98500,
-                status: "בפועל",
-                date: "21/12",
-              },
-              {
-                name: "חשמל, אינסטלציה ומיזוג",
-                category: "מערכות",
-                amount: 74200,
-                status: "בפועל",
-                date: "היום",
-              },
-              {
-                name: "פינוי, הובלות וציוד",
+                name: "גדר איסכורית וחומרי התארגנות",
                 category: "אתר",
-                amount: 24300,
-                status: "בפועל",
+                amount: 3900,
+                status: "מוק־דאטה",
                 date: "24/12",
               },
             ],
             tasks: [
               {
-                title: "לאשר שינוי קונסטרוקציה מול הלקוח",
-                type: "שינוי ותוספת",
+                title: "לקבוע אבני תשלום לפני חתימה",
+                type: "גבייה וחוזה",
                 priority: "high",
                 done: false,
               },
               {
-                title: "לקבל חשבונית מקבלן המיזוג",
-                type: "מסמך חסר",
+                title: "לקבל אישור מהנדס לתכנית היציקות",
+                type: "תכנון ופיקוח",
                 priority: "medium",
                 done: false,
               },
               {
-                title: "להוציא דרישת תשלום שלב ג׳",
-                type: "גבייה",
+                title: "לתאם הסכם בדיקות מול מכון התקנים",
+                type: "אחריות לקוח",
                 priority: "high",
                 done: false,
               },
               {
-                title: "להזמין דלתות פנים",
-                type: "הזמנה",
+                title: "לאשר בחירות ריצוף וסניטריה ליחידת ההורים",
+                type: "החרגה והזמנה",
                 priority: "medium",
                 done: false,
               },
             ],
             files: [
-              { name: "חוזה חתום.pdf", type: "חוזה", date: "15/06" },
+              { name: "הצעת מחיר · ממ״ד ויחידת הורים.pdf", type: "הצעה", date: "היום" },
               {
-                name: "תכנית אדריכלות Rev-4.pdf",
+                name: "תכנית ממ״ד לביצוע.pdf",
                 type: "תכנית",
-                date: "21/12",
+                date: "טרם הועלה",
               },
-              { name: "תמונות אתר · 64", type: "תמונות", date: "היום" },
-              { name: "פרוטוקול מהנדס.pdf", type: "פיקוח", date: "21/12" },
+              { name: "תמונות מצב קיים · 8", type: "תמונות", date: "אתמול" },
+              { name: "אישור מהנדס.pdf", type: "פיקוח", date: "נדרש" },
             ],
             weekly:
-              "השבוע הסתיימו רוב עבודות הגבס והריצוף בחדרי הרחצה. שינוי הקונסטרוקציה ממתין לאישור כספי, ואבן תשלום שלב ג׳ מוכנה לגבייה.",
+              "הצעת המחיר נקלטה וחולקה לעבודות ממ״ד, גמרים ויחידת הורים. לפני חתימה נדרש להשלים תנאי תשלום, תכנית מאושרת ותיאום בדיקות מכון התקנים.",
           },
           {
             id: "p2",
@@ -1701,34 +1691,12 @@
         const seedPayments = {
           p3: [
             {
-              title: "מקדמה בחתימה",
-              amount: 320000,
+              title: "תנאי תשלום לא פורטו בהצעה",
+              amount: 330000,
               triggerType: "date",
-              dueDate: "15/06",
-              status: "התקבל",
-            },
-            {
-              title: "סיום שלד ותשתיות",
-              amount: 440000,
-              triggerType: "progress",
-              progressTarget: 55,
-              status: "התקבל",
-            },
-            {
-              title: "גמרים 75%",
-              amount: 320000,
-              triggerType: "progress",
-              progressTarget: 75,
-              reminderDate: "היום",
-              status: "מוכן לגבייה",
-            },
-            {
-              title: "יתרה במסירה",
-              amount: 200000,
-              triggerType: "progress",
-              progressTarget: 100,
-              reminderDate: "בסיום",
-              status: "עתידי",
+              dueDate: "טרם נקבע",
+              reminderDate: "נדרש תיאום לפני חתימה",
+              status: "נדרש תיאום",
             },
           ],
           p2: [
@@ -1812,36 +1780,36 @@
         const seedMaterials = {
           p3: [
             {
-              name: "גרניט פורצלן 120×60",
-              quantity: "186 מ״ר",
-              supplier: "קרמיקה השרון",
-              amount: 68400,
-              date: "27/12",
-              source: "חשבונית ספק",
-            },
-            {
-              name: "לוחות גבס ופרופילים",
-              quantity: "חבילה",
-              supplier: "מרכז הגבס",
-              amount: 23800,
+              name: "גדר איסכורית",
+              quantity: "כל החזית המזרחית",
+              supplier: "טרם נבחר",
+              amount: 3900,
               date: "24/12",
-              source: "Telegram · קול",
+              source: "מוק־דאטה · הזמנה",
             },
             {
-              name: "ברזל לחיזוק קורה",
-              quantity: "1.2 טון",
-              supplier: "פלדות המרכז",
-              amount: 18500,
-              date: "21/12",
-              source: "הצעת ספק",
+              name: "סט ממ״ד קומפלט",
+              quantity: "דלת, חלונות, אוורור, התקן מזגן ומסנן",
+              supplier: "נדרש לקבל הצעה",
+              amount: 0,
+              date: "טרם הוזמן",
+              source: "חולץ מהצעת המחיר",
             },
             {
-              name: "כלים סניטריים",
-              quantity: "3 חדרי רחצה",
-              supplier: "בית הקרמיקה",
-              amount: 34200,
-              date: "18/12",
-              source: "חשבונית ספק",
+              name: "בטון וברזל לממ״ד",
+              quantity: "רפסודה 40 ס״מ · קירות 40 ס״מ · תקרה 25 ס״מ",
+              supplier: "טרם נבחר",
+              amount: 0,
+              date: "עתידי",
+              source: "חולץ מהצעת המחיר",
+            },
+            {
+              name: "ריצוף וכלים סניטריים ליחידת הורים",
+              quantity: "לבחירת הלקוח",
+              supplier: "באחריות הלקוח",
+              amount: 0,
+              date: "נדרש תיאום",
+              source: "החרגה בהצעת המחיר",
             },
           ],
           p2: [
@@ -2406,7 +2374,7 @@
         function home() {
           const t = C.totals(state),
             alerts = C.allAlerts(state);
-          return `<div class="pagehead"><div><h1>Dבן Homes · תמונת מצב</h1><p>כל האתרים, העלויות וההחלטות במקום אחד.</p></div><span class="badge ok">דמו · נתונים מדומים</span></div><div class="metrics"><div class="metric m1"><div class="label">פרויקטים פעילים</div><div class="value">${state.projects.length}</div><div class="sub">כולם עודכנו השבוע</div></div><div class="metric m2"><div class="label">היקף חוזים</div><div class="value">${C.money(t.contract)}</div><div class="sub">כולל תוספות מאושרות</div></div><div class="metric m3"><div class="label">דורש טיפול</div><div class="value">${t.alerts}</div><div class="sub">חריגות מקושרות לפרויקטים</div></div><div class="metric m4"><div class="label">רווח תפעולי נוכחי</div><div class="value">${C.money(t.profit)}</div><div class="sub">לפי הנתונים שנקלטו</div></div></div><div class="grid2"><div><div class="card"><div class="section-title"><h2>פרויקטים פעילים</h2><button class="secondary tiny" data-go="projects">לכל הפרויקטים</button></div><div class="project-list">${state.projects.map(projectRow).join("")}</div></div><div class="card"><div class="section-title"><h2>סיכום שבועי</h2><span class="badge">נוצר אוטומטית</span></div><p>באתר רמת השרון הגמרים התקדמו אך שינוי קונסטרוקציה ממתין לאישור; בנס ציונה צריך לסגור אספקת בטון; ובכפר סבא נמצא קיר לא מתועד שמחייב אישור מהנדס.</p><button class="secondary" id="copyWeekly">העתקת סיכום</button></div></div><div><div class="card"><div class="section-title"><h2>מה דורש פעולה</h2><span class="badge danger">${alerts.length} פתוחים</span></div><div class="alert-list">${alerts.slice(0, 6).map(alertCard).join("")}</div></div><div class="card"><div class="section-title"><h2>מהשטח לדשבורד</h2></div><div class="flow"><div class="flow-node">קול / תמונה<br>מהאתר</div><div class="flow-arrow">←</div><div class="flow-node">חילוץ<br>אוטומטי</div><div class="flow-arrow">←</div><div class="flow-node">יומן · תקציב<br>והחלטות</div></div></div></div></div>`;
+          return `<div class="pagehead"><div><h1>Dבן Homes · תמונת מצב</h1><p>כל האתרים, העלויות וההחלטות במקום אחד.</p></div><span class="badge ok">דמו · נתונים מדומים</span></div><div class="metrics"><div class="metric m1"><div class="label">פרויקטים פעילים</div><div class="value">${state.projects.length}</div><div class="sub">כולם עודכנו השבוע</div></div><div class="metric m2"><div class="label">היקף הצעות וחוזים</div><div class="value">${C.money(t.contract)}</div><div class="sub">כולל מסמכים שנקלטו במערכת</div></div><div class="metric m3"><div class="label">דורש טיפול</div><div class="value">${t.alerts}</div><div class="sub">חריגות מקושרות לפרויקטים</div></div><div class="metric m4"><div class="label">רווח תפעולי נוכחי</div><div class="value">${C.money(t.profit)}</div><div class="sub">לפי הנתונים שנקלטו</div></div></div><div class="grid2"><div><div class="card"><div class="section-title"><h2>פרויקטים פעילים</h2><button class="secondary tiny" data-go="projects">לכל הפרויקטים</button></div><div class="project-list">${state.projects.map(projectRow).join("")}</div></div><div class="card"><div class="section-title"><h2>סיכום שבועי</h2><span class="badge">נוצר אוטומטית</span></div><p>בניצנים הצעת הממ״ד ויחידת ההורים נקלטה, אך תנאי התשלום עדיין דורשים השלמה; בנס ציונה צריך לסגור אספקת בטון; ובכפר סבא נמצא קיר לא מתועד שמחייב אישור מהנדס.</p><button class="secondary" id="copyWeekly">העתקת סיכום</button></div></div><div><div class="card"><div class="section-title"><h2>מה דורש פעולה</h2><span class="badge danger">${alerts.length} פתוחים</span></div><div class="alert-list">${alerts.slice(0, 6).map(alertCard).join("")}</div></div><div class="card"><div class="section-title"><h2>מהשטח לדשבורד</h2></div><div class="flow"><div class="flow-node">קול / תמונה<br>מהאתר</div><div class="flow-arrow">←</div><div class="flow-node">חילוץ<br>אוטומטי</div><div class="flow-arrow">←</div><div class="flow-node">יומן · תקציב<br>והחלטות</div></div></div></div></div>`;
         }
         function projects() {
           return `<div class="pagehead"><div><h1>פרויקטים</h1><p>כל התיקים במקום אחד — פעילים, שהסתיימו וארכיון.</p></div><button class="primary" id="pageNewProject">＋ פתיחת פרויקט</button></div><div class="card"><div class="section-title"><h2>פעילים</h2><span class="badge">${state.projects.length} פרויקטים</span></div><div class="project-list">${state.projects.map(projectRow).join("")}</div></div><div class="card"><div class="section-title"><h2>הסתיימו לאחרונה</h2></div><div class="empty">אין פרויקטים שהסתיימו בנתוני הדמו.</div></div>`;
@@ -2460,7 +2428,7 @@
         }
         function projectCosts(p) {
           const pt = C.paymentTotals(p);
-          return `<div class="metrics"><div class="metric m1"><div class="label">סכום חוזה מאושר</div><div class="value">${C.money(p.contract)}</div><div class="sub">חוזה מקורי ${C.money(p.originalContract)}</div></div><div class="metric m2"><div class="label">עלות בפועל</div><div class="value">${C.money(p.cost)}</div><div class="sub">נכון לעדכון האחרון</div></div><div class="metric m4"><div class="label">רווח חזוי</div><div class="value">${C.money(p.contract - p.cost)}</div><div class="sub">${C.margin(p)}% מהחוזה</div></div><div class="metric m3"><div class="label">יתרה לגבייה</div><div class="value">${C.money(C.balance(p))}</div><div class="sub">נגבה ${C.money(p.paid)}</div></div></div><div class="card"><div class="section-title"><div><h2>גבייה לפי החוזה</h2><span class="tiny muted">אבני הדרך חולצו מהחוזה; מנהל הפרויקט מאשר שליחה וקבלה</span></div><span class="badge ${pt.ready ? "warn" : "ok"}">${pt.ready ? `${C.money(pt.ready)} מוכן לגבייה` : "אין גבייה מיידית"}</span></div><div class="tablewrap"><table><thead><tr><th>אבן דרך</th><th>סכום</th><th>מועד / התקדמות</th><th>תזכורת</th><th>סטטוס</th><th></th></tr></thead><tbody>${p.payments.map((payment, index) => `<tr><td><strong>${esc(payment.title)}</strong></td><td>${C.money(payment.amount)}</td><td>${payment.triggerType === "progress" ? `${payment.progressTarget}% התקדמות` : esc(payment.dueDate || "לא נקבע")}</td><td>${esc(payment.reminderDate || "נדרש תיאום")}</td><td><span class="badge ${payment.status === "התקבל" ? "ok" : payment.status === "מוכן לגבייה" ? "warn" : ""}">${esc(payment.status)}</span></td><td><button class="secondary tiny" data-payment-update="${index}">עדכון</button></td></tr>`).join("")}</tbody></table></div></div><div class="card"><div class="section-title"><h2>פירוט עלויות</h2><span class="badge">תפעולי · לא הנהלת חשבונות</span></div><div class="tablewrap"><table><thead><tr><th>פריט</th><th>קטגוריה</th><th>סכום</th><th>סטטוס</th><th>תאריך</th></tr></thead><tbody>${p.costs.map((c) => `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.category)}</td><td>${C.money(c.amount)}</td><td><span class="badge ${c.status === "אחרי חתך" ? "warn" : "ok"}">${esc(c.status)}</span></td><td>${esc(c.date)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2">סה״כ מערכת</td><td>${C.money(p.cost)}</td><td colspan="2">רווח תפעולי נוכחי ${C.money(p.contract - p.cost)}</td></tr></tfoot></table></div></div>`;
+          return `<div class="metrics"><div class="metric m1"><div class="label">${esc(p.contractLabel || "סכום חוזה מאושר")}</div><div class="value">${C.money(p.contract)}</div><div class="sub">${esc(p.contractSource || `חוזה מקורי ${C.money(p.originalContract)}`)}</div></div><div class="metric m2"><div class="label">עלות בפועל</div><div class="value">${C.money(p.cost)}</div><div class="sub">נכון לעדכון האחרון</div></div><div class="metric m4"><div class="label">רווח חזוי</div><div class="value">${C.money(p.contract - p.cost)}</div><div class="sub">${C.margin(p)}% מהחוזה</div></div><div class="metric m3"><div class="label">יתרה לגבייה</div><div class="value">${C.money(C.balance(p))}</div><div class="sub">נגבה ${C.money(p.paid)}</div></div></div><div class="card"><div class="section-title"><div><h2>גבייה לפי המסמך</h2><span class="tiny muted">אם אבני הדרך חסרות, המערכת מסמנת אותן להשלמה לפני חתימה</span></div><span class="badge ${pt.ready ? "warn" : "ok"}">${pt.ready ? `${C.money(pt.ready)} מוכן לגבייה` : "אין גבייה מיידית"}</span></div><div class="tablewrap"><table><thead><tr><th>אבן דרך</th><th>סכום</th><th>מועד / התקדמות</th><th>תזכורת</th><th>סטטוס</th><th></th></tr></thead><tbody>${p.payments.map((payment, index) => `<tr><td><strong>${esc(payment.title)}</strong></td><td>${C.money(payment.amount)}</td><td>${payment.triggerType === "progress" ? `${payment.progressTarget}% התקדמות` : esc(payment.dueDate || "לא נקבע")}</td><td>${esc(payment.reminderDate || "נדרש תיאום")}</td><td><span class="badge ${payment.status === "התקבל" ? "ok" : payment.status === "מוכן לגבייה" ? "warn" : ""}">${esc(payment.status)}</span></td><td><button class="secondary tiny" data-payment-update="${index}">עדכון</button></td></tr>`).join("")}</tbody></table></div></div><div class="card"><div class="section-title"><h2>פירוט עלויות</h2><span class="badge">תפעולי · לא הנהלת חשבונות</span></div><div class="tablewrap"><table><thead><tr><th>פריט</th><th>קטגוריה</th><th>סכום</th><th>סטטוס</th><th>תאריך</th></tr></thead><tbody>${p.costs.map((c) => `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.category)}</td><td>${C.money(c.amount)}</td><td><span class="badge ${c.status === "אחרי חתך" ? "warn" : "ok"}">${esc(c.status)}</span></td><td>${esc(c.date)}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2">סה״כ מערכת</td><td>${C.money(p.cost)}</td><td colspan="2">רווח תפעולי נוכחי ${C.money(p.contract - p.cost)}</td></tr></tfoot></table></div></div>`;
         }
         function projectMaterials(p) {
           const mt = C.materialTotals(p);
@@ -2620,8 +2588,8 @@
             selected?.id || C.identifyProject(state, text);
           $("#tgVoice").onclick = () => {
             const text = selected
-              ? "היום אבי ומוחמד סגרו גבס בקומה א׳. קנינו לוחות גבס ב־4,800 שקל וחסרים 6 פרופילים לתקרה."
-              : "פרויקט רמת השרון — היום אבי ומוחמד סגרו גבס בקומה א׳. קנינו לוחות גבס ב־4,800 שקל וחסרים 6 פרופילים לתקרה.";
+              ? "היום אבי ומוחמד סיימו גידור בצד המזרחי. שילמנו 3,900 שקל וחסר אישור מהנדס ליציקות."
+              : "פרויקט ניצנים — היום אבי ומוחמד סיימו גידור בצד המזרחי. שילמנו 3,900 שקל וחסר אישור מהנדס ליציקות.";
             add("user", `🎤 ${esc(text)}`);
             const id = resolveProject(text);
             const res = C.applyUpdate(
@@ -2648,7 +2616,7 @@
           $("#tgAmbiguous").onclick = () => {
             const text = selected
               ? "קנינו חומרי איטום ב־8,000 או 18,000 שקל?"
-              : "פרויקט רמת השרון — קנינו חומרי איטום ב־8,000 או 18,000 שקל?";
+              : "פרויקט ניצנים — קנינו חומרי איטום ב־8,000 או 18,000 שקל?";
             add("user", esc(text));
             const id = resolveProject(text);
             add(
@@ -2785,7 +2753,7 @@
                 const ta = $("#updateText");
                 if (ta) {
                   ta.value =
-                    "היום אבי ומוחמד סגרו גבס בקומה א׳. קנינו לוחות גבס ב־4,800 שקל וחסרים 6 פרופילים לתקרה.";
+                    "היום אבי ומוחמד סיימו גידור בצד המזרחי. שילמנו 3,900 שקל וחסר אישור מהנדס ליציקות.";
                   $("#recordBtn").classList.remove("recording");
                   $("#recordBtn").textContent = "✓";
                 }
