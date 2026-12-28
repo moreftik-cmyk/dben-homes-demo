@@ -363,6 +363,83 @@
       .project-name {
         font-weight: 800;
       }
+      .archive-toolbar { display:flex; gap:10px; align-items:center; margin-bottom:14px; }
+      .archive-search { flex:1; min-width:180px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:14px; padding:11px 13px; outline:0; }
+      .archive-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      .archive-card { padding:16px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.4); }
+      .archive-card-head, .archive-card-foot, .archive-detail-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+      .archive-card h3 { margin:0 0 4px; }
+      .archive-numbers { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0; }
+      .archive-number { padding:9px; border-radius:12px; background:rgba(96,118,91,.08); }
+      .archive-number span, .archive-number strong { display:block; }
+      .archive-number span { font-size:10px; color:var(--mute); }
+      .archive-number strong { margin-top:3px; font-size:14px; }
+      .close-flow { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+      .close-step { padding:11px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.35); }
+      .close-step strong { display:block; margin-bottom:4px; }
+      .archive-toolbar {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .archive-search {
+        flex: 1;
+        min-width: 180px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 11px 13px;
+        outline: 0;
+      }
+      .archive-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .archive-card {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.4);
+      }
+      .archive-card-head,
+      .archive-card-foot,
+      .archive-detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .archive-card h3 { margin: 0 0 4px; }
+      .archive-numbers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .archive-number {
+        padding: 9px;
+        border-radius: 12px;
+        background: rgba(96, 118, 91, 0.08);
+      }
+      .archive-number span,
+      .archive-number strong { display: block; }
+      .archive-number span { font-size: 10px; color: var(--mute); }
+      .archive-number strong { margin-top: 3px; font-size: 14px; }
+      .close-flow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .close-step {
+        padding: 11px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,.35);
+      }
+      .close-step strong { display: block; margin-bottom: 4px; }
       .progress {
         height: 7px;
         background: rgba(96, 118, 91, 0.11);
@@ -1167,6 +1244,13 @@
         .project-row {
           grid-template-columns: 1fr auto;
         }
+        .archive-grid, .close-flow { grid-template-columns:1fr; }
+        .archive-toolbar { align-items:stretch; flex-direction:column; }
+        .archive-numbers { grid-template-columns:1fr 1fr; }
+        .archive-grid,
+        .close-flow { grid-template-columns: 1fr; }
+        .archive-toolbar { align-items: stretch; flex-direction: column; }
+        .archive-numbers { grid-template-columns: 1fr 1fr; }
         .project-row > div:nth-child(2),
         .project-row > div:nth-child(3) {
           display: none;
@@ -1211,6 +1295,7 @@
         <nav class="mainnav" aria-label="ניווט ראשי">
           <button class="navbtn active" data-view="home">בית</button
           ><button class="navbtn" data-view="projects">פרויקטים</button
+          ><button class="navbtn" data-view="archive">הושלמו</button
           ><button class="navbtn" data-view="insights">תובנות</button>
         </nav>
         <div class="top-actions">
@@ -2345,6 +2430,13 @@
       (() => {
         const C = window.DbenCore,
           state = C.createState();
+        state.archiveQuery = "";
+        const completedProjects = [
+          { id:"c1", name:"שיפוץ מלא והרחבה · בית פרטי", location:"רחובות", type:"שיפוץ והרחבה", completed:"נובמבר 2026", duration:"7.5 חודשים", contract:1380000, cost:1095000, paid:1380000, warranty:"אחריות פעילה עד 11/2027", summary:"הרחבת סלון, ממ״ד, החלפת תשתיות וגמר מלא. הפרויקט נמסר לאחר בדיקת ליקויים וסגירת יתרה.", files:46, photos:128, changes:7 },
+          { id:"c2", name:"בנייה מחדש · בית קיים", location:"גדרה", type:"בנייה מחדש", completed:"אוגוסט 2026", duration:"11 חודשים", contract:2160000, cost:1768000, paid:2160000, warranty:"אחריות פעילה עד 08/2027", summary:"הריסה חלקית, חיזוק שלד, מערכות חדשות ובנייה מחדש של שתי קומות. תיק המסירה הושלם.", files:73, photos:214, changes:12 },
+          { id:"c3", name:"שיפוץ יחידת הורים ומטבח", location:"יבנה", type:"שיפוץ", completed:"מאי 2026", duration:"3 חודשים", contract:485000, cost:371000, paid:485000, warranty:"נסגרה קריאת אחריות אחת", summary:"שינוי חלוקה פנימית, אינסטלציה, מטבח, ריצוף ונגרות. כל השינויים אושרו ותומחרו.", files:29, photos:84, changes:4 },
+          { id:"c4", name:"בית פרטי חדש · 190 מ״ר", location:"מזכרת בתיה", type:"בנייה חדשה", completed:"פברואר 2026", duration:"14 חודשים", contract:2780000, cost:2290000, paid:2780000, warranty:"בדיקת שנת בדק נקבעה", summary:"בנייה מלאה משלב ההתארגנות ועד טופס אכלוס ומסירה. נשמרו כל יומני האתר והאישורים.", files:96, photos:307, changes:9 },
+        ];
         const $ = (s, el = document) => el.querySelector(s),
           $$ = (s, el = document) => [...el.querySelectorAll(s)];
         const content = $("#content"),
@@ -2384,7 +2476,16 @@
           return `<div class="pagehead"><div><h1>Dבן Homes · תמונת מצב</h1><p>כל האתרים, העלויות וההחלטות במקום אחד.</p></div><span class="badge ok">דמו · נתונים מדומים</span></div><div class="metrics"><div class="metric m1"><div class="label">פרויקטים פעילים</div><div class="value">${state.projects.length}</div><div class="sub">כולם עודכנו השבוע</div></div><div class="metric m2"><div class="label">היקף הצעות וחוזים</div><div class="value">${C.money(t.contract)}</div><div class="sub">כולל מסמכים שנקלטו במערכת</div></div><div class="metric m3"><div class="label">דורש טיפול</div><div class="value">${t.alerts}</div><div class="sub">חריגות מקושרות לפרויקטים</div></div><div class="metric m4"><div class="label">רווח תפעולי נוכחי</div><div class="value">${C.money(t.profit)}</div><div class="sub">לפי הנתונים שנקלטו</div></div></div><div class="grid2"><div><div class="card"><div class="section-title"><h2>פרויקטים פעילים</h2><button class="secondary tiny" data-go="projects">לכל הפרויקטים</button></div><div class="project-list">${state.projects.map(projectRow).join("")}</div></div><div class="card"><div class="section-title"><h2>סיכום שבועי</h2><span class="badge">נוצר אוטומטית</span></div><p>בניצנים הצעת הממ״ד ויחידת ההורים נקלטה, אך תנאי התשלום עדיין דורשים השלמה; בנס ציונה צריך לסגור אספקת בטון; ובכפר סבא נמצא קיר לא מתועד שמחייב אישור מהנדס.</p><button class="secondary" id="copyWeekly">העתקת סיכום</button></div></div><div><div class="card"><div class="section-title"><h2>מה דורש פעולה</h2><span class="badge danger">${alerts.length} פתוחים</span></div><div class="alert-list">${alerts.slice(0, 6).map(alertCard).join("")}</div></div><div class="card"><div class="section-title"><h2>מהשטח לדשבורד</h2></div><div class="flow"><div class="flow-node">קול / תמונה<br>מהאתר</div><div class="flow-arrow">←</div><div class="flow-node">חילוץ<br>אוטומטי</div><div class="flow-arrow">←</div><div class="flow-node">יומן · תקציב<br>והחלטות</div></div></div></div></div>`;
         }
         function projects() {
-          return `<div class="pagehead"><div><h1>פרויקטים</h1><p>כל התיקים במקום אחד — פעילים, שהסתיימו וארכיון.</p></div><button class="primary" id="pageNewProject">＋ פתיחת פרויקט</button></div><div class="card"><div class="section-title"><h2>פעילים</h2><span class="badge">${state.projects.length} פרויקטים</span></div><div class="project-list">${state.projects.map(projectRow).join("")}</div></div><div class="card"><div class="section-title"><h2>הסתיימו לאחרונה</h2></div><div class="empty">אין פרויקטים שהסתיימו בנתוני הדמו.</div></div>`;
+          return `<div class="pagehead"><div><h1>פרויקטים</h1><p>כל התיקים במקום אחד — פעילים, שהסתיימו וארכיון.</p></div><button class="primary" id="pageNewProject">＋ פתיחת פרויקט</button></div><div class="card"><div class="section-title"><h2>פעילים</h2><span class="badge">${state.projects.length} פרויקטים</span></div><div class="project-list">${state.projects.map(projectRow).join("")}</div></div><div class="card"><div class="section-title"><div><h2>הסתיימו לאחרונה</h2><span class="tiny muted">פרויקטים נשמרים ואינם נמחקים</span></div><button class="secondary" data-go="archive">לארכיון המלא ←</button></div><div class="project-list">${completedProjects.slice(0,2).map((p) => `<div class="project-row" data-archive-project="${p.id}" role="button" tabindex="0"><div><div class="project-name">${esc(p.name)}</div><span class="tiny muted">${esc(p.location)} · הושלם ${esc(p.completed)}</span><div class="progress"><i style="width:100%"></i></div></div><div><span class="tiny muted">עלות סופית</span><div class="money">${C.money(p.cost)}</div></div><div><span class="tiny muted">רווח סופי</span><div class="money">${C.money(p.contract-p.cost)}</div></div><button class="row-action" aria-label="פתיחת תיק סגור">←</button></div>`).join("")}</div></div>`;
+        }
+        function archiveCard(p) {
+          return `<article class="archive-card"><div class="archive-card-head"><div><h3>${esc(p.name)}</h3><span class="tiny muted">${esc(p.location)} · ${esc(p.type)}</span></div><span class="badge ok">הושלם</span></div><div class="archive-numbers"><div class="archive-number"><span>סכום חוזה</span><strong>${C.money(p.contract)}</strong></div><div class="archive-number"><span>עלות סופית</span><strong>${C.money(p.cost)}</strong></div><div class="archive-number"><span>רווח סופי</span><strong>${C.money(p.contract-p.cost)}</strong></div></div><div class="archive-card-foot"><span class="tiny muted">הושלם ${esc(p.completed)} · ${esc(p.duration)}</span><button class="secondary tiny" data-archive-project="${p.id}">פתיחת תיק</button></div></article>`;
+        }
+        function archive() {
+          const q = state.archiveQuery.trim().toLowerCase();
+          const list = completedProjects.filter((p) => `${p.name} ${p.location} ${p.type}`.toLowerCase().includes(q));
+          const totals = completedProjects.reduce((a,p) => ({contract:a.contract+p.contract,cost:a.cost+p.cost}), {contract:0,cost:0});
+          return `<div class="pagehead"><div><h1>פרויקטים שהושלמו</h1><p>היסטוריית ביצוע מלאה לצפייה, חיפוש ותמחור עבודות עתידיות.</p></div><span class="badge ok">${completedProjects.length} תיקי דוגמה סגורים</span></div><div class="metrics"><div class="metric m1"><div class="label">פרויקטים שהושלמו</div><div class="value">${completedProjects.length}</div><div class="sub">בדמו הנוכחי</div></div><div class="metric m2"><div class="label">היקף חוזים היסטורי</div><div class="value">${C.money(totals.contract)}</div><div class="sub">סכומים מדומים</div></div><div class="metric m4"><div class="label">רווח סופי מצטבר</div><div class="value">${C.money(totals.contract-totals.cost)}</div><div class="sub">לאחר כל ההוצאות שדווחו</div></div><div class="metric m3"><div class="label">גבייה שהושלמה</div><div class="value">100%</div><div class="sub">בכל תיקי הדוגמה</div></div></div><div class="card"><div class="section-title"><div><h2>איך סוגרים פרויקט</h2><span class="tiny muted">המערכת בודקת שלא נשארו קצוות פתוחים לפני המעבר לארכיון</span></div><span class="badge">תהליך סגירה</span></div><div class="close-flow"><div class="close-step"><strong>1 · השלמת ביצוע</strong><span class="tiny muted">משימות, ליקויים ומסירה</span></div><div class="close-step"><strong>2 · סגירה כספית</strong><span class="tiny muted">יתרה, ספקים ורווח סופי</span></div><div class="close-step"><strong>3 · תיק מסירה</strong><span class="tiny muted">תמונות, אישורים ואחריות</span></div><div class="close-step"><strong>4 · מעבר לארכיון</strong><span class="tiny muted">התיק נשמר לחיפוש והשוואה</span></div></div></div><div class="card"><div class="archive-toolbar"><input class="archive-search" id="archiveSearch" value="${esc(state.archiveQuery)}" placeholder="חיפוש לפי סוג עבודה או יישוב"><span class="badge">${list.length} תוצאות</span></div><div class="archive-grid">${list.length ? list.map(archiveCard).join("") : '<div class="empty">לא נמצאו פרויקטים מתאימים.</div>'}</div></div>`;
         }
         function insights() {
           const t = C.totals(state),
@@ -2476,6 +2577,8 @@
               ? home()
               : state.activeView === "projects"
                 ? projects()
+                : state.activeView === "archive"
+                  ? archive()
                 : state.activeView === "insights"
                   ? insights()
                   : project();
@@ -2577,6 +2680,12 @@
         }
         function closeModal() {
           overlay.innerHTML = "";
+        }
+        function archiveProjectModal(id) {
+          const p = completedProjects.find((x) => x.id === id);
+          if (!p) return;
+          modal(`<div class="modalhead"><div><h2>${esc(p.name)}</h2><p class="muted">${esc(p.location)} · הושלם ${esc(p.completed)}</p></div><button class="close">×</button></div><div class="metrics"><div class="metric m1"><div class="label">סכום חוזה</div><div class="value">${C.money(p.contract)}</div></div><div class="metric m2"><div class="label">עלות סופית</div><div class="value">${C.money(p.cost)}</div></div><div class="metric m4"><div class="label">רווח סופי</div><div class="value">${C.money(p.contract-p.cost)}</div></div><div class="metric m3"><div class="label">גבייה</div><div class="value">100%</div></div></div><div class="card"><h3>סיכום פרויקט</h3><p>${esc(p.summary)}</p></div><div class="card"><div class="archive-detail-row"><span>יומן עבודה, מסמכים ואישורים</span><strong>${p.files} קבצים</strong></div><div class="archive-detail-row"><span>תמונות מהשטח והמסירה</span><strong>${p.photos} תמונות</strong></div><div class="archive-detail-row"><span>תוספות ושינויי לקוח</span><strong>${p.changes} שינויים</strong></div><div class="archive-detail-row"><span>אחריות ובדק</span><strong>${esc(p.warranty)}</strong></div></div><div class="modal-actions"><button class="primary" id="mockSummary">הפקת סיכום פרויקט</button><button class="secondary close">סגירה</button></div>`);
+          $("#mockSummary").onclick = () => toast("סיכום הפרויקט הופק בדמו");
         }
         function telegramModal(projectId) {
           const selected = projectId ? C.getProject(state, projectId) : null;
@@ -2842,6 +2951,15 @@
               if (e.key === "Enter") openProject(el.dataset.project);
             };
           });
+          $$("[data-archive-project]").forEach((el) => {
+            el.onclick = (e) => {
+              e.stopPropagation();
+              archiveProjectModal(el.dataset.archiveProject);
+            };
+            el.onkeydown = (e) => {
+              if (e.key === "Enter") archiveProjectModal(el.dataset.archiveProject);
+            };
+          });
           $$(".alert").forEach(
             (el) =>
               (el.onclick = () =>
@@ -2864,6 +2982,17 @@
           );
           const np = $("#pageNewProject");
           if (np) np.onclick = newProjectModal;
+          const archiveSearch = $("#archiveSearch");
+          if (archiveSearch)
+            archiveSearch.oninput = (e) => {
+              state.archiveQuery = e.target.value;
+              render();
+              const next = $("#archiveSearch");
+              if (next) {
+                next.focus();
+                next.setSelectionRange(next.value.length, next.value.length);
+              }
+            };
           const cp = $("#copyWeekly");
           if (cp) cp.onclick = () => toast("הסיכום הועתק — מוכן לשיתוף");
           const wd = $("#workersDetails");
